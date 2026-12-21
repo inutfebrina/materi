@@ -5,6 +5,7 @@
         <th >No</th>
         <th >NIM</th>
         <th >Nama</th>
+        <th> Prodi</th>
         <th >Tanggal Lahir</th>
         <th >Alamat</th>
         <th >Action</th>
@@ -12,7 +13,9 @@
     <?php
     include ("koneksi.php");
     $no = 0;
-    $sql = mysqli_query ($con, "SELECT * FROM mahasiswa");
+    // query join table
+    $sql = mysqli_query ($con, "SELECT * FROM mahasiswa 
+    LEFT JOIN prodi ON mahasiswa.prodi_id = prodi.prodi_id");
     while($data= mysqli_fetch_array($sql)){
         $no++
         ?>
@@ -20,6 +23,7 @@
             <td><?=$no?></td>
             <td><?=$data['nim']?></td>
             <td><?=$data['nama_mhs']?></td>
+            <td><?=$data['prodi_nama']?></td>
             <td><?=$data['tgl_lahir']?></td>
             <td><?=$data['alamat']?></td>
             <td>

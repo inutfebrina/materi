@@ -1,3 +1,10 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['username'])) {
+    header("Location:login.php");
+}
+?>
 <h1>Data Prodi</h1>
 <a class="btn btn-primary mb-3" href="index.php?page=tambah_prodi"><i class="fa fa-square-plus"></i> Tambah Data</a>
 

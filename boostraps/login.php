@@ -1,42 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
 </head>
-
 <body>
-    <div class="justify-content-center align-items-center">
-        <div class="container mt-4 bg-info p-4 rounded shadow" style="width: 400px;">
-            <h1>Login</h1>
-            <form method="POST" action="">
-                <label for="" class="form-label mt-2">Username</label>
-                <input class="form-control" type="text" name="username">
-                <label for="" class="form-label mt-2">Password</label>
-                <input class="form-control" type="password" name="password">
-                <input class="btn btn-success mt-2" type="submit" name="submit" value="Login">
+    <div class="justify-content-center align-item-center">
+        <div class="container mt-4 p-4 bg-primary bg-gradient rounded text-white" style="width:500px;">
+            <h1> Form Login</h1>
+            <form action="" method="POST" >
+                <label class="form-label mt-4">Username</label>
+                <input type ="text" class="form-control" placeholder="Masukan Username" name ="username"> 
+                <label class="form-label mt-4"> Password</label>
+                <input type="password" class="form-control" placeholder ="Masukan Password" name="password">
+                <input type="submit" class="btn btn-light mt-4" value="Login" name="login">
             </form>
+            </div>
         </div>
-    </div>
-</body> 
 <?php
-include "koneksi.php";
-if (isset($_POST['submit'])) {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    $sql = mysqli_query($con, "SELECT * FROM user WHERE username='$username' AND password='$password'");
+include ("koneksi.php");
+if(isset($_POST['login'])){
+    $username= $_POST['username'];
+    $password= $_POST['password'];
+
+    $sql = mysqli_query($con, "SELECT * FROM user 
+    WHERE username = '$username' AND password = '$password'");
     $cek = mysqli_num_rows($sql);
-    if ($cek > 0) {
+     $data= mysqli_fetch_assoc($sql);
+    if($cek > 0){
+        
+    
         session_start();
         $_SESSION['username'] = $username;
-        header("Location:index.php?page=home");
-    } else {
+
+         $_SESSION['nama_lengkap'] =  $data['nama_lengkap'];
+
+        header("Location:index.php");
+    }else{
         echo "Username atau Password Salah";
     }
-}
+}        
 ?>
-<script src="bootstrap.js"></script>
 
+</body>
 </html>
